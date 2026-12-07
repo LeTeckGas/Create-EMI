@@ -1,0 +1,56 @@
+/*
+ * Adapted from Create: Enchantment Industry's JEI integration
+ * (plus.dragons.createenchantmentindustry.integration.jei), Copyright (C) 2025 DragonsPlus.
+ * Modifications (port to EMI) Copyright (C) 2026 LeTeckGas.
+ * SPDX-License-Identifier: LGPL-3.0-or-later
+ *
+ * This file is free software: you can redistribute it and/or modify it under the terms of the
+ * GNU Lesser General Public License as published by the Free Software Foundation, either
+ * version 3 of the License, or (at your option) any later version. See LICENSE-LGPL.txt.
+ * This file is distributed WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
+
+package dev.createemi.compat.cei;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+
+import dev.createemi.animation.AnimatedKinetics;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import plus.dragons.createenchantmentindustry.common.registry.CEIBlocks;
+
+public class AnimatedGrindstone extends AnimatedKinetics {
+
+	private final BlockState grindstone = CEIBlocks.MECHANICAL_GRINDSTONE.getDefaultState()
+		.setValue(BlockStateProperties.AXIS, Direction.Axis.Z);
+	private final BlockState drain = CEIBlocks.GRINDSTONE_DRAIN.getDefaultState()
+		.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH);
+
+	@Override
+	public void draw(GuiGraphics graphics, int xOffset, int yOffset) {
+		PoseStack ms = graphics.pose();
+		ms.pushPose();
+		ms.translate(xOffset, yOffset, 200);
+		ms.translate(2, 22, 0);
+		ms.mulPose(Axis.XP.rotationDegrees(-15.5f));
+		ms.mulPose(Axis.YP.rotationDegrees(22.5f));
+		int scale = 25;
+		blockElement(grindstone)
+			.rotateBlock(0, 0, getCurrentAngle())
+			.atLocal(0, -1, 0)
+			.scale(scale)
+			.render(graphics);
+		blockElement(grindstone)
+			.rotateBlock(0, 0, -getCurrentAngle())
+			.scale(scale)
+			.render(graphics);
+		blockElement(drain)
+			.scale(scale)
+			.render(graphics);
+		ms.popPose();
+	}
+}

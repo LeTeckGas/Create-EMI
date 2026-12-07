@@ -1,7 +1,9 @@
 package dev.createemi.emi;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
@@ -29,6 +31,7 @@ import com.simibubi.create.foundation.item.ItemHelper;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import dev.createemi.CreateEmi;
+import dev.createemi.compat.AddonCompat;
 import dev.createemi.emi.recipe.BasinEmiRecipe;
 import dev.createemi.emi.recipe.BlockCuttingEmiRecipe;
 import dev.createemi.emi.recipe.CrushingEmiRecipe;
@@ -118,13 +121,17 @@ public class CreateEmiPlugin implements EmiPlugin {
 
 	@Override
 	public void register(EmiRegistry registry) {
+		AddonCompat.registerSteps();
 		registerCategories(registry);
 
-		// If JEI is installed too, EMI imports Create's own JEI categories (namespace "create").
+		// If JEI is installed too, EMI imports Create's (and the supported addons') own JEI categories.
 		// Ours replace them, so hide the imported copies.
-		if (ModList.get().isLoaded("jei"))
+		if (ModList.get().isLoaded("jei")) {
+			Set<String> replaced = new HashSet<>(AddonCompat.loadedModIds());
+			replaced.add("create");
 			registry.removeRecipes(r -> r.getCategory() != null
-				&& r.getCategory().getId().getNamespace().equals("create"));
+				&& replaced.contains(r.getCategory().getId().getNamespace()));
+		}
 
 		RecipeManager manager = registry.getRecipeManager();
 
@@ -188,6 +195,8 @@ public class CreateEmiPlugin implements EmiPlugin {
 			registry.addRecipe(new MysteryConversionEmiRecipe(MYSTERY_CONVERSION, CreateEmi.id("/mystery_conversion/haunted_bell"),
 				AllBlocks.PECULIAR_BELL.asStack(), AllBlocks.HAUNTED_BELL.asStack()));
 		});
+
+		AddonCompat.register(registry);
 	}
 
 	private void registerCategories(EmiRegistry registry) {
@@ -362,12 +371,12 @@ public class CreateEmiPlugin implements EmiPlugin {
 	}
 
 	@SuppressWarnings({ "unchecked", "rawtypes" })
-	static List<RecipeHolder<?>> all(RecipeManager manager, RecipeType<?> type) {
+	public static List<RecipeHolder<?>> all(RecipeManager manager, RecipeType<?> type) {
 		return new ArrayList<>((List) manager.getAllRecipesFor((RecipeType) type));
 	}
 
 	@SuppressWarnings("unchecked")
-	static <T> void forType(RecipeManager manager, RecipeType<?> type, Class<T> recipeClass,
+	public static <T> void forType(RecipeManager manager, RecipeType<?> type, Class<T> recipeClass,
 		Consumer<RecipeHolder<? extends T>> consumer) {
 		for (RecipeHolder<?> h : all(manager, type)) {
 			if (!recipeClass.isInstance(h.value()))
@@ -394,7 +403,7 @@ public class CreateEmiPlugin implements EmiPlugin {
 	}
 
 	/** Reads one of Create's server config toggles; defaults to enabled if the config is not available. */
-	private static boolean config(BooleanSupplier value) {
+	public static boolean config(BooleanSupplier value) {
 		try {
 			return value.getAsBoolean();
 		} catch (RuntimeException e) {
@@ -402,7 +411,7 @@ public class CreateEmiPlugin implements EmiPlugin {
 		}
 	}
 
-	private static void safely(String what, Runnable action) {
+	public static void safely(String what, Runnable action) {
 		try {
 			action.run();
 		} catch (RuntimeException | LinkageError e) {

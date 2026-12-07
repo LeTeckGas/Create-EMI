@@ -41,6 +41,8 @@ public class ScreenshotHarness {
 	private static final Logger LOGGER = LogUtils.getLogger();
 	private static final boolean ENABLED = Boolean.getBoolean("createemi.screenshotTest");
 	private static final String WORLD = "createemi_test";
+	/** Optional: only screenshot categories whose id contains this text, e.g. -Dcreateemi.screenshotFilter=createaddition */
+	private static final String FILTER = System.getProperty("createemi.screenshotFilter", "");
 
 	private static boolean worldRequested = false;
 	private static int ticks = 0;
@@ -70,7 +72,8 @@ public class ScreenshotHarness {
 		if (categories == null) {
 			categories = new ArrayList<>();
 			for (EmiRecipeCategory category : EmiApi.getRecipeManager().getCategories()) {
-				if (!category.getId().getNamespace().equals("createemi"))
+				if (!category.getId().getNamespace().equals("createemi")
+					|| !category.getId().getPath().contains(FILTER))
 					continue;
 				categories.add(category);
 				LOGGER.info("[CreateEMI test] category {} -> {} recipes", category.getId(),
@@ -100,7 +103,7 @@ public class ScreenshotHarness {
 			dir.mkdirs();
 			NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget());
 			try {
-				image.writeToFile(new File(dir, category.getId().getPath() + ".png"));
+				image.writeToFile(new File(dir, category.getId().getPath().replace('/', '_') + ".png"));
 			} catch (Exception e) {
 				LOGGER.error("[CreateEMI test] screenshot failed", e);
 			} finally {

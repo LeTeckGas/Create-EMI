@@ -23,6 +23,7 @@ import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -99,6 +100,14 @@ public class BasinEmiRecipe extends CreateEmiRecipe {
 			catalysts.add(blazeCake);
 	}
 
+	/** Draws the machine above the basin. Addons with their own basin machine override this. */
+	protected void drawMachine(GuiGraphics g) {
+		if (type.mixer)
+			MIXER.draw(g, width / 2 + 3, 34);
+		else
+			PRESS.draw(g, width / 2 + 3, 34);
+	}
+
 	@Override
 	public void addWidgets(WidgetHolder widgets) {
 		boolean noHeat = requiredHeat == HeatCondition.NONE;
@@ -125,10 +134,7 @@ public class BasinEmiRecipe extends CreateEmiRecipe {
 			if (requiredHeat != HeatCondition.NONE)
 				HEATER.withHeat(requiredHeat.visualizeAsBlazeBurner())
 					.draw(g, width / 2 + 3, 55);
-			if (type.mixer)
-				MIXER.draw(g, width / 2 + 3, 34);
-			else
-				PRESS.draw(g, width / 2 + 3, 34);
+			drawMachine(g);
 		});
 
 		// slots

@@ -49,6 +49,7 @@ neoForge {
             gameDirectory = project.file('run')
             sourceSet = sourceSets.devtest
             systemProperty 'createemi.screenshotTest', 'true'
+            systemProperty 'createemi.screenshotFilter', project.findProperty('screenshotFilter') ?: ''
             programArguments.addAll '--width', '1600', '--height', '1000'
         }
         configureEach {
@@ -76,6 +77,11 @@ dependencies {
     runtimeOnly "dev.emi:emi-neoforge:${emi_version}"
 
     devtestCompileOnly "dev.emi:emi-neoforge:${emi_version}"
+
+    // Optional addon integrations. These addons publish no usable maven artifacts, so the jars
+    // are read from libs/ (not committed, see README). Only needed at compile time; at runtime
+    // every integration is loaded only when its addon is installed.
+    compileOnly fileTree(dir: 'libs', include: '*.jar')
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -102,4 +108,10 @@ neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+// Ship the license texts and third-party notices inside the jar.
+tasks.named('jar') {
+    from(rootProject.file('LICENSE'), rootProject.file('LICENSE-LGPL.txt'),
+        rootProject.file('THIRD_PARTY_NOTICES.md'))
 }

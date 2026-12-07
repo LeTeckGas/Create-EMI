@@ -4,7 +4,13 @@ Copyright (c) 2026 LeTeckGas
 
 Portions of this software (the recipe category layouts and the animation classes in
 dev.createemi.animation) are adapted from Create (https://github.com/Creators-of-Create/Create),
-Copyright (c) simibubi, licensed under the MIT License.
+Copyright (c) simibubi, licensed under the MIT License. Further adapted code and its
+licenses are listed in THIRD_PARTY_NOTICES.md.
+
+Exception: the files in src/main/java/dev/createemi/compat/cei and
+src/main/java/dev/createemi/compat/cdp are adapted from LGPL-licensed mods and are licensed
+under the GNU Lesser General Public License v3.0 or later (see LICENSE-LGPL.txt), not under
+the MIT License below.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

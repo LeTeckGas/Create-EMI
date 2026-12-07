@@ -9,6 +9,7 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.render.EmiRenderable;
 import net.createmod.catnip.gui.element.GuiGameElement;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
@@ -24,8 +25,21 @@ public class CreateEmiCategory extends EmiRecipeCategory {
 	}
 
 	public CreateEmiCategory(String name, Component displayName, EmiRenderable icon) {
-		super(CreateEmi.id(name), icon);
+		this(CreateEmi.id(name), displayName, icon);
+	}
+
+	public CreateEmiCategory(ResourceLocation id, Component displayName, EmiRenderable icon) {
+		super(id, icon);
 		this.name = displayName;
+	}
+
+	/**
+	 * Category for an addon recipe type: id {@code createemi:<modid>/<name>}, title from the
+	 * addon's JEI translation key {@code <modid>.recipe.<name>}.
+	 */
+	public static CreateEmiCategory addon(String modId, String name, EmiRenderable icon) {
+		return new CreateEmiCategory(CreateEmi.id(modId + "/" + name),
+			Component.translatable(modId + ".recipe." + name), icon);
 	}
 
 	@Override
