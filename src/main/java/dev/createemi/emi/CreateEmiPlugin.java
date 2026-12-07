@@ -60,6 +60,7 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.fml.ModList;
 
 @EmiEntrypoint
 public class CreateEmiPlugin implements EmiPlugin {
@@ -118,6 +119,13 @@ public class CreateEmiPlugin implements EmiPlugin {
 	@Override
 	public void register(EmiRegistry registry) {
 		registerCategories(registry);
+
+		// If JEI is installed too, EMI imports Create's own JEI categories (namespace "create").
+		// Ours replace them, so hide the imported copies.
+		if (ModList.get().isLoaded("jei"))
+			registry.removeRecipes(r -> r.getCategory() != null
+				&& r.getCategory().getId().getNamespace().equals("create"));
+
 		RecipeManager manager = registry.getRecipeManager();
 
 		safely("milling", () -> forType(manager, AllRecipeTypes.MILLING.getType(), AbstractCrushingRecipe.class,
@@ -231,7 +239,8 @@ public class CreateEmiPlugin implements EmiPlugin {
 		List<RecipeHolder<?>> smoking = all(manager, RecipeType.SMOKING);
 		for (RecipeHolder<?> h : smoking)
 			if (AllRecipeTypes.CAN_BE_AUTOMATED.test(h))
-				registry.addRecipe(new FanEmiRecipe(FAN_SMOKING, FanEmiRecipe.Type.SMOKING, h));
+				registry.addRecipe(new FanEmiRecipe(FAN_SMOKING, FanEmiRecipe.Type.SMOKING,
+					new RecipeHolder<>(synthetic("fan_smoking", h.id()), h.value())));
 
 		// blasting: smelting recipes without a blast furnace variant, plus blast furnace recipes,
 		// minus everything a smoker could do (the fan would smoke those instead)
@@ -248,7 +257,8 @@ public class CreateEmiPlugin implements EmiPlugin {
 			.anyMatch(s -> doInputsMatch(h.value(), s.value()) && doOutputsMatch(h.value(), s.value())));
 		candidates.removeIf(AllRecipeTypes.CAN_BE_AUTOMATED.negate());
 		for (RecipeHolder<?> h : candidates)
-			registry.addRecipe(new FanEmiRecipe(FAN_BLASTING, FanEmiRecipe.Type.BLASTING, h));
+			registry.addRecipe(new FanEmiRecipe(FAN_BLASTING, FanEmiRecipe.Type.BLASTING,
+				new RecipeHolder<>(synthetic("fan_blasting", h.id()), h.value())));
 	}
 
 	private void registerBasin(EmiRegistry registry, RecipeManager manager) {

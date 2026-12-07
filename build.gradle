@@ -7,6 +7,15 @@ plugins {
 version = mod_version
 group = mod_group_id
 
+sourceSets {
+    // Dev-only screenshot harness. Not part of the released jar.
+    devtest {
+        java.srcDir 'src/devtest/java'
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
 base {
     archivesName = "${mod_id}-${minecraft_version}"
 }
@@ -34,6 +43,14 @@ neoForge {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
+        // Dev only: starts a client, opens/creates a flat test world, screenshots every Create EMI category, then quits.
+        screenshotTest {
+            client()
+            gameDirectory = project.file('run')
+            sourceSet = sourceSets.devtest
+            systemProperty 'createemi.screenshotTest', 'true'
+            programArguments.addAll '--width', '1600', '--height', '1000'
+        }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.INFO
@@ -43,6 +60,7 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.devtest)
         }
     }
 }
@@ -56,6 +74,8 @@ dependencies {
 
     compileOnly "dev.emi:emi-neoforge:${emi_version}:api"
     runtimeOnly "dev.emi:emi-neoforge:${emi_version}"
+
+    devtestCompileOnly "dev.emi:emi-neoforge:${emi_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
