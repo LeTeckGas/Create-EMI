@@ -31,6 +31,11 @@ only loads when its addon is installed:
 
 If JEI is installed alongside EMI, the JEI copies of these categories are hidden.
 
+## Installation
+
+Drop the jar into your `mods` folder next to Create and EMI. Addon integrations switch on by
+themselves when the addon is installed; nothing needs to be configured.
+
 ## Requirements
 
 | | Version |
