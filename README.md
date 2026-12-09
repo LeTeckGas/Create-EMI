@@ -28,6 +28,7 @@ only loads when its addon is installed:
 | Create: Enchantment Industry | Printing (incl. enchanted books, names, banners, packages, copies), Grinding, printing/grinding assembly steps |
 | Create: Dragons Plus | Bulk Coloring, Automated Coloring, Bulk Freezing, Bulk Sanding, Bulk Ending; with the Aether: Bulk Enchanting and Incubation |
 | Create Aeronautics (Simulated) | Portable engine dyeing recipes |
+| Create: Nuclear | Bulk Enriching; Cryogenic Fan (snow powder; shown in Bulk Freezing when Dragons Plus is installed) |
 
 If JEI is installed alongside EMI, the JEI copies of these categories are hidden.
 
@@ -66,6 +67,7 @@ Put these jars into `libs/` first (the folder is git-ignored):
 - `createaddition-1.7.2.jar`
 - `createbigcannons-5.11.7+mc.1.21.1.jar`
 - `create-enchantment-industry-2.5.4b.jar`, `CreateDragonsPlus-1.11.9.jar`
+- `createnuclear-2.0.2-neoforge.jar`
 - `aether-1.21.1-1.5.10-neoforge.jar`
 - `dev.simulated_team.simulated.simulated-neoforge-1.21.1-1.3.3.jar` (nested inside the Create Aeronautics jar under `META-INF/jarjar/`)
 

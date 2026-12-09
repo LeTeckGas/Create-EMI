@@ -34,6 +34,8 @@ public final class AddonCompat {
 			if (ModList.get().isLoaded("aether"))
 				CreateEmiPlugin.safely("create_dragons_plus aether", () -> dev.createemi.compat.cdp.CdpAetherCompat.register(r));
 		}));
+		ADDONS.add(new Addon("createnuclear", () -> {},
+			r -> dev.createemi.compat.createnuclear.CreateNuclearCompat.register(r)));
 		ADDONS.add(new Addon("simulated", () -> {},
 			r -> dev.createemi.compat.simulated.SimulatedCompat.register(r)));
 	}

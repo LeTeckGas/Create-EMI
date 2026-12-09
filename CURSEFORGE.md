@@ -34,6 +34,7 @@ when the addon is installed:
 | Create: Enchantment Industry | Printing (enchanted books, names, banners, packages, copies), Grinding, printing/grinding assembly steps |
 | Create: Dragons Plus | Bulk Coloring, Automated Coloring, Bulk Freezing, Bulk Sanding, Bulk Ending; with the Aether also Bulk Enchanting and Incubation |
 | Create Aeronautics | Portable engine dyeing |
+| Create: Nuclear | Bulk Enriching, Cryogenic Fan (in Bulk Freezing when Dragons Plus is installed) |
 
 ## Requirements
 
@@ -59,8 +60,8 @@ Only addons with their own recipe types need extra support.
 ## Credits
 
 - Create by **simibubi** and the Creators of Create (MIT) – layouts and animations are adapted from Create's JEI plugin
-- Create Crafts & Additions, Create Big Cannons, Create: Enchantment Industry, Create: Dragons Plus and
-  Create Aeronautics by their respective authors
+- Create Crafts & Additions, Create Big Cannons, Create: Enchantment Industry, Create: Dragons Plus,
+  Create Aeronautics and Create: Nuclear by their respective authors
 - EMI by **Emi** (MIT)
 - This mod is not affiliated with or endorsed by any of them.
 
